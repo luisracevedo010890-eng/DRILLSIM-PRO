@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Perforación</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>DRILLSIM PRO</h1>
+        <p>Simulador - Consola de Perforación</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="panel input-section">
+            <h2>Controles de Superficie</h2>
+            
+            <div class="form-group">
+                <label for="rock-type">Formación Geológica:</label>
+                <select id="rock-type">
+                    <option value="1.2">Arenisca (Blanda)</option>
+                    <option value="0.8" selected>Caliza (Media)</option>
+                    <option value="0.4">Lutita / Basalto (Dura)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="wob">Peso sobre la Broca - WOB (K-lbs): <span id="wob-val">20</span></label>
+                <input type="range" id="wob" min="5" max="50" value="20">
+            </div>
+
+            <div class="form-group">
+                <label for="rpm">Rotación - RPM (vueltas/min): <span id="rpm-val">80</span></label>
+                <input type="range" id="rpm" min="40" max="180" value="80">
+            </div>
+
+            <h3>Parámetros del Lodo de Perforación</h3>
+            <div class="form-group">
+                <label for="flow-rate">Gasto Hidráulico / Caudal (GPM): <span id="flow-val">400</span></label>
+                <input type="range" id="flow-rate" min="150" max="1200" step="10" value="400">
+            </div>
+            <div class="form-group">
+                <label for="mud-density">Densidad del Lodo (PPG):</label>
+                <input type="number" id="mud-density" min="8.33" max="18.0" step="0.1" value="10.5">
+            </div>
+        </section>
+
+       
+        <section class="panel output-section">
+            <h2>Telemetría en Tiempo Real</h2>
+            <div id="telemetry-screen">
+                
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <h3>Profundidad Acumulada</h3>
+                        <p id="depth-display" class="main-metric-blue">0.00 ft</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Velocidad de Avance (ROP)</h3>
+                        <p id="rop-display" class="main-metric">0.0 ft/hr</p>
+                    </div>
+                </div>
+
+                <div class="metric-grid">
+                    <div class="metric-card">
+                        <h3>Presión de Bombas (Standpipe)</h3>
+                        <p id="pump-pressure-display" class="main-metric-red-glow">0 PSI</p>
+                    </div>
+                    <div class="metric-card">
+                        <h3>Vida Útil de la Broca</h3>
+                        <div class="progress-bar-container">
+                            <div id="bit-life-bar" class="progress-bar" style="width: 100%;"></div>
+                        </div>
+                        <p id="bit-life-text" style="margin: 5px 0 0 0; font-weight: bold;">100% (Nueva)</p>
+                    </div>
+                </div>
+
+                <div class="metric-card" style="border-left-color: #ef4444; margin-bottom: 20px;">
+                    <h3>Estado del Sistema</h3>
+                    <p id="status-display" class="status-ok">Operación Estable</p>
+                </div>
+                
+                <div class="action-buttons">
+                    <button type="button" id="btn-pause" class="btn-control">Pausar Perforación</button>
+                    <button type="button" id="btn-change-bit" class="btn-control btn-action">🔧 Cambiar Broca (Trip Out/In)</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
